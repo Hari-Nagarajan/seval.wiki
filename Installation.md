@@ -11,7 +11,7 @@ seval init
 
 ## Cargo
 
-Requires Rust 1.85+:
+Requires Rust 1.91+:
 
 ```sh
 cargo install seval
