@@ -4,17 +4,15 @@
 
 seval is a Rust TUI application built on an Elm-style unidirectional data flow architecture. All state changes flow through a central `Action` enum dispatched via an async MPSC channel.
 
-```
-User Input / Events
-        |
-        v
-   Action Channel  ──>  App.update()  ──>  Component.update()
-        ^                                        |
-        |                                        v
-   Tool Results / Stream Chunks           State Mutation
-                                                 |
-                                                 v
-                                          App.draw()  ──>  Terminal
+```mermaid
+flowchart TD
+    A[User Input / Events] --> B[Action Channel]
+    B --> C[App.update]
+    C --> D[Component.update]
+    D --> E[State Mutation]
+    E --> F[App.draw]
+    F --> G[Terminal]
+    H[Tool Results / Stream Chunks] --> B
 ```
 
 ## Module Map
@@ -125,17 +123,12 @@ trait Component {
 
 The chat component uses a three-state machine:
 
-```
-Normal  ──(send message)──>  Streaming
-  ^                              |
-  |                    (tool call requiring approval)
-  |                              |
-  |                              v
-  |                      AwaitingApproval
-  |                              |
-  |                     (approve / deny)
-  |                              |
-  +──(stream complete)───────────+
+```mermaid
+stateDiagram-v2
+    Normal --> Streaming : send message
+    Streaming --> AwaitingApproval : tool call requiring approval
+    AwaitingApproval --> Streaming : approve / deny
+    Streaming --> Normal : stream complete
 ```
 
 ### AI Provider Abstraction
