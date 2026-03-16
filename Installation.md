@@ -1,6 +1,17 @@
 # Installation
 
-## Quick Install
+## Homebrew (macOS/Linux)
+
+No Rust toolchain required. Installs a pre-built binary:
+
+```sh
+brew install Hari-Nagarajan/tap/seval
+seval init
+```
+
+## Cargo
+
+Requires Rust 1.85+:
 
 ```sh
 cargo install seval
@@ -11,7 +22,6 @@ This installs the latest release from [crates.io](https://crates.io/crates/seval
 
 ## Prerequisites
 
-- **Rust toolchain** -- edition 2024, requiring Rust 1.85 or later
 - **AWS credentials** with Bedrock access, *or* an OpenRouter API key
 - **Brave Search API key** (optional) -- enables the `web_search` tool
 
