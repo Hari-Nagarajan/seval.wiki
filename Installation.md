@@ -1,5 +1,14 @@
 # Installation
 
+## Quick Install
+
+```sh
+cargo install seval
+seval init
+```
+
+This installs the latest release from [crates.io](https://crates.io/crates/seval) and launches the configuration wizard.
+
 ## Prerequisites
 
 - **Rust toolchain** -- edition 2024, requiring Rust 1.85 or later
